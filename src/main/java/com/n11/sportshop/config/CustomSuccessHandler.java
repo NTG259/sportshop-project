@@ -54,17 +54,14 @@ public class CustomSuccessHandler implements AuthenticationSuccessHandler {
         session.removeAttribute(WebAttributes.AUTHENTICATION_EXCEPTION);
         /* Xóa đi lỗi đăng nhập nếu trước đó người dùng login không thành công */
 
-        String username = authentication.getName(); // Bug tại đây
+        String username = authentication.getName();
         User user = this.userService.getUserByUsername(username);
 
         if (user != null) {
             session.setAttribute("fullName", user.getFullName());
             session.setAttribute("id", user.getId());
             session.setAttribute("email", user.getEmail());
-            // int sum = user.getCart() == null ? 0 : user.getCart().getSum();
             session.setAttribute("avatar", user.getImage());
-            // session.setAttribute("sum", sum);
-
             /*
              * Ở Front-end lấy ra thông tin từ session :
              * <p>Xin chào, ${sessionScope.fullName}</p>
